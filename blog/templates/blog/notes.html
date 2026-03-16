@@ -1,0 +1,38 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <div class="mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 style="font-family: 'Playfair Display', serif; color: #1a1a2e;">My Notes 📝</h2>
+            <a href="{% url 'create_note' %}" class="btn btn-dark">+ New Note</a>
+        </div>
+
+        {% if notes %}
+            <div class="row">
+                {% for note in notes %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title" style="font-family: 'Playfair Display', serif;">{{ note.title }}</h5>
+                                <p class="text-muted small">{{ note.created_at|date:"F j, Y" }}</p>
+                                <p class="card-text">{{ note.content|truncatewords:15 }}</p>
+                            </div>
+                            <div class="card-footer bg-white border-0 pb-3">
+                                <div class="d-flex gap-2">
+                                    <a href="{% url 'edit_note' note.pk %}" class="btn btn-sm btn-outline-dark">Edit</a>
+                                    <a href="{% url 'delete_note' note.pk %}" class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('Delete this note?')">Delete</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center mt-5">
+                <p class="text-muted">No notes yet. Write your first one!</p>
+                <a href="{% url 'create_note' %}" class="btn btn-dark">+ New Note</a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

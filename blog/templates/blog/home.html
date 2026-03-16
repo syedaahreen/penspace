@@ -1,0 +1,39 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <div class="text-center mt-5 mb-5">
+        <h1 class="display-3 fw-bold" style="color: #1a1a2e;">Your thoughts, <br> beautifully written.</h1>
+        <p class="lead mt-3" style="color: #888; max-width: 500px; margin: auto;">
+            Penspace is your personal space to write, share ideas and keep private notes — all in one place.
+        </p>
+        <div class="mt-4 d-flex justify-content-center gap-3">
+            {% if user.is_authenticated %}
+                <a href="{% url 'create_post' %}" class="btn btn-dark btn-lg px-5">Write a Post ✍️</a>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-dark btn-lg px-4">My Posts</a>
+            {% else %}
+                <a href="{% url 'signup' %}" class="btn btn-dark btn-lg px-5">Get Started</a>
+                <a href="{% url 'login' %}" class="btn btn-outline-dark btn-lg px-4">Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <hr>
+
+    <h4 class="mt-4 mb-3" style="font-family: 'Playfair Display', serif; color: #1a1a2e;">Latest Public Posts</h4>
+
+    {% if posts %}
+        {% for post in posts %}
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                   <h5 class="card-title" style="font-family: 'Playfair Display', serif;">
+    <a href="{% url 'post_detail' post.pk %}" style="text-decoration: none; color: #1a1a2e;">{{ post.title }}</a>
+</h5>
+                    <p class="text-muted small">By {{ post.author.username }} · {{ post.created_at|date:"F j, Y" }}</p>
+                    <p class="card-text">{{ post.content|truncatewords:30 }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted text-center mt-4">No public posts yet. Be the first to write one!</p>
+    {% endif %}
+{% endblock %}

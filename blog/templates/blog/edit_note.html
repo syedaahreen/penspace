@@ -1,0 +1,22 @@
+{% extends 'blog/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-7">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h2 class="mb-4" style="font-family: 'Playfair Display', serif; color: #1a1a2e;">Edit Note ✏️</h2>
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-dark px-4">Save Changes</button>
+                            <a href="{% url 'notes_list' %}" class="btn btn-outline-dark px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
